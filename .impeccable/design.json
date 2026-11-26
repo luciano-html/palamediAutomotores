@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T23:25:00Z",
+  "title": "Design System: Palamedi Automotores",
+  "extensions": {
+    "colorMeta": {
+      "vermilion": {
+        "role": "primary",
+        "displayName": "Vermilion Action",
+        "canonical": "#d43a16",
+        "tonalRamp": [
+          "oklch(22% 0.08 32)",
+          "oklch(32% 0.12 32)",
+          "oklch(42% 0.16 32)",
+          "oklch(52% 0.19 32)",
+          "oklch(58% 0.21 32)",
+          "oklch(68% 0.18 32)",
+          "oklch(80% 0.11 32)",
+          "oklch(93% 0.04 32)"
+        ]
+      },
+      "vermilion-hover": {
+        "role": "primary",
+        "displayName": "Vermilion Pressed",
+        "canonical": "#bc3211",
+        "tonalRamp": [
+          "oklch(20% 0.08 32)",
+          "oklch(30% 0.12 32)",
+          "oklch(40% 0.15 32)",
+          "oklch(48% 0.18 32)",
+          "oklch(54% 0.19 32)",
+          "oklch(65% 0.16 32)",
+          "oklch(78% 0.10 32)",
+          "oklch(92% 0.03 32)"
+        ]
+      },
+      "vermilion-vivid": {
+        "role": "primary",
+        "displayName": "Vermilion Fascia",
+        "canonical": "#f04e23",
+        "tonalRamp": [
+          "oklch(24% 0.09 32)",
+          "oklch(35% 0.14 32)",
+          "oklch(46% 0.18 32)",
+          "oklch(56% 0.21 32)",
+          "oklch(64% 0.22 32)",
+          "oklch(73% 0.17 32)",
+          "oklch(83% 0.10 32)",
+          "oklch(94% 0.04 32)"
+        ]
+      },
+      "vermilion-text": {
+        "role": "primary",
+        "displayName": "Vermilion Text",
+        "canonical": "#ff825c",
+        "tonalRamp": [
+          "oklch(26% 0.07 32)",
+          "oklch(38% 0.11 32)",
+          "oklch(50% 0.14 32)",
+          "oklch(62% 0.16 32)",
+          "oklch(73% 0.16 32)",
+          "oklch(81% 0.12 32)",
+          "oklch(89% 0.07 32)",
+          "oklch(95% 0.03 32)"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Showroom Amber",
+        "canonical": "#eab308",
+        "tonalRamp": [
+          "oklch(25% 0.05 88)",
+          "oklch(38% 0.08 88)",
+          "oklch(50% 0.11 88)",
+          "oklch(65% 0.14 88)",
+          "oklch(78% 0.17 88)",
+          "oklch(85% 0.14 88)",
+          "oklch(91% 0.09 88)",
+          "oklch(96% 0.03 88)"
+        ]
+      },
+      "amber-ink": {
+        "role": "secondary",
+        "displayName": "Amber Ink",
+        "canonical": "#120d02",
+        "tonalRamp": [
+          "oklch(14% 0.02 82)",
+          "oklch(24% 0.03 82)",
+          "oklch(36% 0.03 82)",
+          "oklch(48% 0.03 82)",
+          "oklch(62% 0.02 82)",
+          "oklch(75% 0.02 82)",
+          "oklch(87% 0.01 82)",
+          "oklch(95% 0.01 82)"
+        ]
+      },
+      "asphalt": {
+        "role": "neutral",
+        "displayName": "Asphalt",
+        "canonical": "#0d0f12",
+        "tonalRamp": [
+          "oklch(15% 0.01 255)",
+          "oklch(22% 0.01 255)",
+          "oklch(32% 0.01 255)",
+          "oklch(44% 0.01 255)",
+          "oklch(58% 0.01 255)",
+          "oklch(72% 0.01 255)",
+          "oklch(85% 0.005 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "bay": {
+        "role": "neutral",
+        "displayName": "Bay",
+        "canonical": "#15181e",
+        "tonalRamp": [
+          "oklch(16% 0.012 255)",
+          "oklch(21% 0.014 255)",
+          "oklch(31% 0.014 255)",
+          "oklch(43% 0.014 255)",
+          "oklch(57% 0.012 255)",
+          "oklch(71% 0.01 255)",
+          "oklch(85% 0.006 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "canonical": "#1e222a",
+        "tonalRamp": [
+          "oklch(17% 0.015 255)",
+          "oklch(25% 0.016 255)",
+          "oklch(35% 0.016 255)",
+          "oklch(47% 0.015 255)",
+          "oklch(60% 0.013 255)",
+          "oklch(73% 0.01 255)",
+          "oklch(86% 0.006 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "steel-hover": {
+        "role": "neutral",
+        "displayName": "Steel Hover",
+        "canonical": "#272d38",
+        "tonalRamp": [
+          "oklch(18% 0.018 255)",
+          "oklch(29% 0.02 255)",
+          "oklch(39% 0.02 255)",
+          "oklch(51% 0.018 255)",
+          "oklch(63% 0.015 255)",
+          "oklch(76% 0.012 255)",
+          "oklch(87% 0.007 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "sold-surface": {
+        "role": "neutral",
+        "displayName": "Sold Surface",
+        "canonical": "#1b1f27",
+        "tonalRamp": [
+          "oklch(16% 0.014 255)",
+          "oklch(24% 0.015 255)",
+          "oklch(34% 0.015 255)",
+          "oklch(46% 0.014 255)",
+          "oklch(59% 0.012 255)",
+          "oklch(72% 0.01 255)",
+          "oklch(85% 0.006 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "#2b313c",
+        "tonalRamp": [
+          "oklch(18% 0.016 255)",
+          "oklch(31% 0.018 255)",
+          "oklch(42% 0.018 255)",
+          "oklch(54% 0.016 255)",
+          "oklch(66% 0.013 255)",
+          "oklch(78% 0.01 255)",
+          "oklch(88% 0.006 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Border Strong",
+        "canonical": "#414a5b",
+        "tonalRamp": [
+          "oklch(20% 0.02 255)",
+          "oklch(33% 0.025 255)",
+          "oklch(41% 0.027 255)",
+          "oklch(53% 0.024 255)",
+          "oklch(65% 0.018 255)",
+          "oklch(77% 0.013 255)",
+          "oklch(88% 0.008 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Acrylic White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(56% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(82% 0 0)",
+          "oklch(92% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#c5cdd9",
+        "tonalRamp": [
+          "oklch(18% 0.01 255)",
+          "oklch(30% 0.012 255)",
+          "oklch(44% 0.014 255)",
+          "oklch(58% 0.016 255)",
+          "oklch(72% 0.016 255)",
+          "oklch(84% 0.015 255)",
+          "oklch(91% 0.01 255)",
+          "oklch(96% 0.004 255)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#98a3b4",
+        "tonalRamp": [
+          "oklch(18% 0.012 255)",
+          "oklch(30% 0.016 255)",
+          "oklch(44% 0.02 255)",
+          "oklch(58% 0.022 255)",
+          "oklch(71% 0.023 255)",
+          "oklch(81% 0.018 255)",
+          "oklch(89% 0.01 255)",
+          "oklch(95% 0.004 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Uppercase hero vehicle title in the opening Vidriera showcase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Uppercase section headers and fixed-scale admin header title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Vehicle card headings, desktop brand wordmark, and admin panel subheadings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Vehicle descriptions, dealership info rows, filter counts, and form input text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase condensed labels for controls, buttons, nav links, spec plates, and status badges."
+      }
+    },
+    "shadows": [
+      {
+        "name": "elevated",
+        "value": "0 16px 36px rgba(0, 0, 0, 0.58)",
+        "purpose": "Hero Vidriera frame, hovered vehicle cards, Leaflet controls, and floating toast banner."
+      },
+      {
+        "name": "float",
+        "value": "0 24px 56px rgba(0, 0, 0, 0.72)",
+        "purpose": "Native top-layer vehicle detail and admin form modal dialogs."
+      },
+      {
+        "name": "vermilion-lift",
+        "value": "0 10px 24px rgba(240, 78, 35, 0.34)",
+        "purpose": "Hover elevation glow beneath primary vermilion conversion buttons."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Universal deceleration curve across button, card, dialog, and carousel transitions."
+      },
+      {
+        "name": "duration-control",
+        "value": "160ms",
+        "purpose": "Fast hover, focus, border, and button state transitions."
+      },
+      {
+        "name": "duration-surface",
+        "value": "200ms",
+        "purpose": "Vehicle card hover lift, border accent, and shadow transition."
+      },
+      {
+        "name": "duration-dialog",
+        "value": "260ms",
+        "purpose": "Modal open/close @starting-style transform and clip-path reveal."
+      },
+      {
+        "name": "duration-media",
+        "value": "320ms",
+        "purpose": "Subtle 1.03x zoom on hovered vehicle card photography."
+      }
+    ],
+    "breakpoints": [
+      { "name": "compact-mobile", "value": "479px", "note": "max-width compact header emblem and mode toggle" },
+      { "name": "sm-grid", "value": "680px", "note": "2-column vehicle grid, horizontal admin rows, 2-col admin form" },
+      { "name": "md-container", "value": "768px", "note": "wider container gutters and 4-column admin stats bar" },
+      { "name": "header-row", "value": "820px", "note": "single-row sticky header layout" },
+      { "name": "modal-split", "value": "860px", "note": "2-column modal gallery and vehicle specification sheet" },
+      { "name": "location-split", "value": "900px", "note": "side-by-side showroom details and Leaflet map" },
+      { "name": "hero-filter-grid", "value": "960px", "note": "asymmetric hero split and 5-column filter bar" },
+      { "name": "admin-split", "value": "1024px", "note": "2-column admin inventory and featured/WhatsApp sidebar" },
+      { "name": "lg-grid", "value": "1060px", "note": "3-column vehicle catalog grid" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-emphasis vermilion-orange CTA for WhatsApp vehicle inquiries and primary admin publishing.",
+      "html": "<a href=\"#whatsapp\" class=\"ds-btn-primary\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21\"/><path d=\"M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1zm0 0a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1\"/></svg>Consultar unidad por WhatsApp</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 48px; padding: 0.7rem 1.45rem; background-color: var(--color-crimson, #d43a16); color: var(--color-white, #ffffff); border: 1px solid var(--color-crimson, #d43a16); border-radius: var(--radius-chamfer, 2px); font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 800; font-size: 1.12rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 160ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-primary:hover { background-color: var(--color-crimson-hover, #bc3211); border-color: var(--color-crimson-hover, #bc3211); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(240, 78, 35, 0.34); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-crimson, #d43a16); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Steel-framed supporting action for opening vehicle galleries, landline calls, and admin navigation.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Ver 6 fotos y ficha</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0.7rem 1.25rem; background-color: var(--color-steel, #1e222a); color: var(--color-white, #ffffff); border: 1px solid var(--color-border-strong, #414a5b); border-radius: var(--radius-chamfer, 2px); font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 700; font-size: 1.06rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), border-color 160ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-secondary:hover { background-color: var(--color-steel-hover, #272d38); border-color: var(--color-white, #ffffff); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-crimson, #d43a16); outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Asphalt-recessed search field with uppercase condensed label and leading SVG search icon.",
+      "html": "<div class=\"ds-field-group\"><label class=\"ds-field-label\" for=\"ds-q\">Buscar modelo o versión</label><div class=\"ds-search-wrap\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7.5\"/><path d=\"M20 20l-3.8-3.8\"/></svg><input id=\"ds-q\" class=\"ds-input\" type=\"search\" placeholder=\"Corolla Cross, S10, 208, Cronos...\" /></div></div>",
+      "css": ".ds-field-group { display: flex; flex-direction: column; gap: 0.35rem; } .ds-field-label { font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-ink-secondary, #c5cdd9); } .ds-search-wrap { position: relative; display: flex; align-items: center; } .ds-search-wrap svg { position: absolute; left: 0.85rem; color: var(--color-ink-muted, #98a3b4); pointer-events: none; } .ds-input { width: 100%; min-height: 48px; padding: 0.65rem 0.9rem 0.65rem 2.65rem; background-color: var(--color-asphalt, #0d0f12); border: 1px solid var(--color-border-strong, #414a5b); border-radius: var(--radius-chamfer, 2px); color: var(--color-white, #ffffff); caret-color: var(--color-crimson, #d43a16); font-family: var(--font-body, 'Saira', sans-serif); font-size: 1rem; transition: border-color 160ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-input::placeholder { color: var(--color-ink-muted, #98a3b4); opacity: 1; } .ds-input:focus-visible { outline: 2px solid var(--color-crimson, #d43a16); outline-offset: 2px; }"
+    },
+    {
+      "name": "Category Filter Pill",
+      "kind": "chip",
+      "refersTo": "category-pill",
+      "description": "4-segment radio pill group for filtering catalog inventory by Auto, SUV, Pick-up, or Todas.",
+      "html": "<div class=\"ds-category-radios\"><label class=\"ds-category-pill\"><input type=\"radio\" name=\"ds-cat\" checked class=\"ds-vh\" /><span>Todas</span></label><label class=\"ds-category-pill\"><input type=\"radio\" name=\"ds-cat\" class=\"ds-vh\" /><span>Auto</span></label><label class=\"ds-category-pill\"><input type=\"radio\" name=\"ds-cat\" class=\"ds-vh\" /><span>SUV</span></label><label class=\"ds-category-pill\"><input type=\"radio\" name=\"ds-cat\" class=\"ds-vh\" /><span>Pick-up</span></label></div>",
+      "css": ".ds-vh { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; margin: -1px; border: 0; white-space: nowrap; } .ds-category-radios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; } .ds-category-pill { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; padding-inline: 0.5rem; background-color: var(--color-asphalt, #0d0f12); border: 1px solid var(--color-border-strong, #414a5b); border-radius: var(--radius-chamfer, 2px); font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-ink-secondary, #c5cdd9); cursor: pointer; transition: background-color 150ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), border-color 150ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 150ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-category-pill:hover { border-color: var(--color-white, #ffffff); color: var(--color-white, #ffffff); } .ds-category-pill:has(input:checked) { background-color: var(--color-crimson, #d43a16); border-color: var(--color-crimson, #d43a16); color: var(--color-white, #ffffff); } .ds-category-pill:has(input:focus-visible) { outline: 2px solid var(--color-white, #ffffff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Sticky Header Navigation",
+      "kind": "nav",
+      "description": "Sticky translucent asphalt header with circular PA emblem, -16deg vermilion slash, uppercase wordmark, anchor links, and Panel Gestión toggle.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-header-inner\"><a href=\"#inicio\" class=\"ds-brand-link\"><svg width=\"38\" height=\"38\" viewBox=\"0 0 160 160\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"80\" cy=\"80\" r=\"76\" fill=\"#0d0f12\" stroke=\"#2b313c\" stroke-width=\"3.5\"/><circle cx=\"80\" cy=\"80\" r=\"69\" stroke=\"#f04e23\" stroke-width=\"2.5\" stroke-dasharray=\"108 332\" stroke-dashoffset=\"-14\"/><path d=\"M114 34 L126 34 L112 64 L100 64 Z\" fill=\"#f04e23\"/><path d=\"M98 34 L107 34 L93 64 L84 64 Z\" fill=\"#ffffff\"/><g transform=\"translate(0, -4)\"><path d=\"M34 56 L66 56 C77 56 83 62 81 73 C79 84 70 90 58 90 L44 90 L40 104 L25 104 Z M47 68 L45 78 L58 78 C63 78 66 76 67 73 C68 70 65 68 60 68 Z\" fill=\"#f04e23\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M92 56 L108 56 L121 104 L107 104 L104 94 L87 94 L81 104 L68 104 Z M93 83 L102 83 L99 69 Z\" fill=\"#ffffff\"/></g></svg><div class=\"ds-brand-wordmark\"><span class=\"ds-brand-name\"><span class=\"ds-brand-slash\"></span>PALAMEDI AUTOMOTORES</span><span class=\"ds-brand-sub\">Av. Luján 3822 · Santo Tomé</span></div></a><nav class=\"ds-header-nav\"><a href=\"#destacados\" class=\"ds-nav-link ds-nav-active\">Destacados</a><a href=\"#catalogo\" class=\"ds-nav-link\">Catálogo</a><a href=\"#sucursal\" class=\"ds-nav-link\">Ubicación</a></nav><button type=\"button\" class=\"ds-mode-toggle\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/></svg><span>Panel Gestión</span><span class=\"ds-count-pill\">10</span></button></div></header>",
+      "css": ".ds-header { background-color: rgba(9, 10, 12, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-border, #2b313c); padding: 0.55rem 1rem; color: var(--color-white, #ffffff); } .ds-header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 4.2rem; } .ds-brand-link { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; color: inherit; } .ds-brand-wordmark { display: flex; flex-direction: column; } .ds-brand-name { display: inline-flex; align-items: center; gap: 0.38rem; font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 800; font-size: 1.35rem; letter-spacing: 0.04em; line-height: 1.05; text-transform: uppercase; } .ds-brand-slash { display: inline-block; width: 0.3rem; height: 0.95em; background-color: var(--color-crimson-vivid, #f04e23); transform: skewX(-16deg); } .ds-brand-sub { font-size: 0.75rem; color: var(--color-ink-secondary, #c5cdd9); } .ds-header-nav { display: flex; align-items: center; gap: 0.5rem; margin-inline-start: auto; } .ds-nav-link { display: inline-flex; align-items: center; min-height: 42px; padding: 0.45rem 0.85rem; font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--color-ink-secondary, #c5cdd9); border: 1px solid transparent; border-radius: var(--radius-chamfer, 2px); transition: color 160ms, border-color 160ms, background-color 160ms; } .ds-nav-link:hover { color: var(--color-white, #ffffff); background-color: var(--color-bay, #15181e); border-color: var(--color-border, #2b313c); } .ds-nav-active { color: var(--color-white, #ffffff); background-color: var(--color-steel, #1e222a); border-color: var(--color-crimson, #d43a16); } .ds-mode-toggle { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1rem; font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 800; font-size: 1rem; letter-spacing: 0.05em; text-transform: uppercase; background-color: var(--color-bay, #15181e); color: var(--color-white, #ffffff); border: 1px solid var(--color-border-strong, #414a5b); border-radius: var(--radius-chamfer, 2px); cursor: pointer; transition: background-color 160ms, border-color 160ms; } .ds-mode-toggle:hover { background-color: var(--color-steel-hover, #272d38); border-color: var(--color-crimson, #d43a16); } .ds-count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 1.45rem; height: 1.35rem; padding-inline: 0.35rem; font-size: 0.82rem; font-variant-numeric: tabular-nums; background-color: rgba(255, 255, 255, 0.14); border-radius: var(--radius-chamfer, 2px); }"
+    },
+    {
+      "name": "Vehicle Card",
+      "kind": "card",
+      "refersTo": "vehicle-card",
+      "description": "Catalog unit card with 4:3 media frame, slanted category/status ribbon, bottom gradient spec strip, and dual action footer.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-media\"><div class=\"ds-card-ribbon\"><span class=\"ds-ribbon-cat\">SUV</span><span class=\"ds-status-badge ds-status-disponible\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 12.2l2.4 2.4 4.8-5\"/></svg>Listo para transferir</span></div><div class=\"ds-card-specs\"><span>AÑO: 2025</span><span>KM: 0</span></div></div><div class=\"ds-card-body\"><div class=\"ds-card-head\"><div><h3 class=\"ds-card-title\">Toyota Corolla Cross</h3><p class=\"ds-card-version\">2.0 SEG CVT · 0KM</p></div><span class=\"ds-card-price\">Consultar</span></div><div class=\"ds-card-actions\"><a href=\"#wa\" class=\"ds-btn-card-wa\">Consultar WhatsApp</a><button type=\"button\" class=\"ds-btn-card-detail\">Ver 5 fotos</button></div></div></article>",
+      "css": ".ds-card { max-width: 380px; display: flex; flex-direction: column; background-color: var(--color-bay, #15181e); border: 1px solid var(--color-border, #2b313c); border-radius: var(--radius-chamfer, 2px); overflow: hidden; color: var(--color-white, #ffffff); transition: transform 200ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), border-color 200ms, box-shadow 200ms; } .ds-card:hover { transform: translateY(-3px); border-color: var(--color-crimson-vivid, #f04e23); box-shadow: var(--shadow-elevated, 0 16px 36px rgba(0, 0, 0, 0.58)); } .ds-card-media { position: relative; aspect-ratio: 4 / 3; background: linear-gradient(145deg, #1b2029 0%, #07080a 100%); } .ds-card-ribbon { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; } .ds-ribbon-cat { background-color: rgba(9, 10, 12, 0.92); color: var(--color-white, #ffffff); padding: 0.34rem 1.15rem 0.34rem 0.7rem; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 700; font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; } .ds-status-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.36rem 0.85rem 0.36rem 1.18rem; clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%); font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 800; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; } .ds-status-disponible { background-color: var(--color-crimson, #d43a16); color: var(--color-white, #ffffff); } .ds-card-specs { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0.45rem 0.8rem; background: linear-gradient(180deg, rgba(9, 10, 12, 0) 0%, rgba(9, 10, 12, 0.94) 48%); font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; } .ds-card-body { padding: 1.1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 1rem; } .ds-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; } .ds-card-title { margin: 0 0 0.2rem; font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 800; font-size: 1.45rem; line-height: 0.98; text-transform: uppercase; } .ds-card-version { margin: 0; font-size: 0.9rem; color: var(--color-ink-secondary, #c5cdd9); } .ds-card-price { font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 800; font-size: 1.25rem; white-space: nowrap; font-variant-numeric: tabular-nums; } .ds-card-actions { display: grid; grid-template-columns: 1fr auto; gap: 0.55rem; padding-top: 0.85rem; border-top: 1px solid var(--color-border, #2b313c); } .ds-btn-card-wa { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0.5rem 0.85rem; background-color: var(--color-crimson, #d43a16); color: var(--color-white, #ffffff); text-decoration: none; font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 800; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; border-radius: var(--radius-chamfer, 2px); transition: background-color 150ms; } .ds-btn-card-wa:hover { background-color: var(--color-crimson-hover, #bc3211); } .ds-btn-card-detail { min-height: 44px; padding: 0.5rem 0.9rem; background-color: var(--color-steel, #1e222a); border: 1px solid var(--color-border-strong, #414a5b); color: var(--color-white, #ffffff); font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 700; font-size: 0.98rem; letter-spacing: 0.04em; text-transform: uppercase; border-radius: var(--radius-chamfer, 2px); cursor: pointer; } .ds-btn-card-detail:hover { border-color: var(--color-white, #ffffff); }"
+    },
+    {
+      "name": "Diagonal Spec Plate",
+      "kind": "custom",
+      "description": "Clipped parallelogram spec tags used in the hero Vidriera to highlight year, mileage, and transfer readiness.",
+      "html": "<div class=\"ds-plates\"><span class=\"ds-spec-plate\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"1.5\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/></svg>AÑO: 2025</span><span class=\"ds-spec-plate ds-spec-plate-transfer\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 12.2l2.4 2.4 4.8-5\"/></svg>Listo para transferir</span></div>",
+      "css": ".ds-plates { display: flex; flex-wrap: wrap; gap: 0.65rem; } .ds-spec-plate { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.52rem 1.15rem; background-color: var(--color-steel, #1e222a); color: var(--color-white, #ffffff); clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%); font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 700; font-size: 1.08rem; letter-spacing: 0.04em; text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-spec-plate svg { color: var(--color-crimson-vivid, #f04e23); flex-shrink: 0; } .ds-spec-plate-transfer { background-color: var(--color-crimson, #d43a16); color: var(--color-white, #ffffff); } .ds-spec-plate-transfer svg { color: var(--color-white, #ffffff); }"
+    },
+    {
+      "name": "Status Segmented Control",
+      "kind": "custom",
+      "description": "One-tap 3-state commercial status selector inside the mobile-first Admin Panel.",
+      "html": "<div class=\"ds-status-segment\" role=\"group\" aria-label=\"Estado de unidad\"><button type=\"button\" class=\"ds-seg-btn\" data-val=\"disponible\" data-active=\"true\">Disponible</button><button type=\"button\" class=\"ds-seg-btn\" data-val=\"reservado\" data-active=\"false\">Reservado</button><button type=\"button\" class=\"ds-seg-btn\" data-val=\"vendido\" data-active=\"false\">Vendido</button></div>",
+      "css": ".ds-status-segment { display: inline-grid; grid-template-columns: repeat(3, auto); border: 1px solid var(--color-border-strong, #414a5b); background-color: var(--color-bay, #15181e); } .ds-seg-btn { min-height: 38px; padding: 0.35rem 0.65rem; border: 0; background: transparent; font-family: var(--font-display, 'Saira Condensed', Arial, sans-serif); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--color-ink-secondary, #c5cdd9); cursor: pointer; transition: background-color 180ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)), color 180ms; } .ds-seg-btn:hover { color: var(--color-white, #ffffff); } .ds-seg-btn[data-active='true'][data-val='disponible'] { background-color: var(--color-crimson, #d43a16); color: var(--color-white, #ffffff); } .ds-seg-btn[data-active='true'][data-val='reservado'] { background-color: var(--color-amber, #eab308); color: var(--color-amber-ink, #120d02); } .ds-seg-btn[data-active='true'][data-val='vendido'] { background-color: #3f4759; color: var(--color-white, #ffffff); } .ds-seg-btn:focus-visible { outline: 2px solid var(--color-crimson, #d43a16); outline-offset: -2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Vidriera de Av. Luján",
+    "overview": "Palamedi Automotores translates the physical charcoal-and-vermilion facade at Av. Luján 3822, Santo Tomé into a nocturnal, high-contrast automotive showroom. Deep asphalt (`#0d0f12`) and bay (`#15181e`) surfaces let unretouched dealership photography carry the visual weight while sharp `0px` and `2px` edges, `-16deg` diagonal fascia slashes, and condensed athletic typography keep every unit spec scannable at a glance.\n\nThe system serves two distinct operational tempos without breaking visual continuity: a persuasive public storefront built around instant filtering and prefilled WhatsApp inquiries, and a restrained mobile-first stock management view (`#admin`) where fixed `rem` sizing, one-tap status toggles, and tactile `48px` controls let staff publish or update units in seconds from the showroom floor.",
+    "keyCharacteristics": [
+      "Dark charcoal-anthracite surface stack (`#0d0f12`, `#15181e`, `#1e222a`) paired with a single vermilion-orange brand accent (`#d43a16` / `#f04e23`) and acrylic white (`#ffffff`).",
+      "Condensed uppercase display typography (`Saira Condensed`, weights `600`–`800`) paired with geometric sans-serif body copy (`Saira`, weights `400`–`700`) and tabular numerals (`font-variant-numeric: tabular-nums`) for years, mileage, and pricing.",
+      "Precision architectural geometry (`0px` sharp structural frames, `2px` chamfered controls) accented by `-16deg` skewed stripes and clipped parallelogram spec plates.",
+      "Real dealership photography framed in `4:3` containers with dark gradient overlays and zero decorative eyebrow kickers above section headings."
+    ],
+    "rules": [
+      {
+        "name": "The Vermilion Restraint Rule",
+        "body": "Vermilion-orange is reserved for primary WhatsApp conversion actions, active filter states, `Disponible` badges, and the signature `-16deg` fascia stripe; never flood large container backgrounds with accent color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber Reservation Rule",
+        "body": "`#eab308` (`amber`) appears solely to signal `Reservado` vehicle status and its admin counter, never as a generic decorative highlight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Spec Rule",
+        "body": "All years, mileage counts, prices, rank numbers, and inventory totals use `font-variant-numeric: tabular-nums` (`.tabular`) so columns and badges align without horizontal jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Kicker Rule",
+        "body": "Section heads (`.section-head`) pair a bold uppercase `Saira Condensed` title directly with a right-aligned metadata line over a `2px` bottom rule—never stack eyebrow kickers above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Border-First Depth Rule",
+        "body": "Resting catalog cards, filter decks, and admin boxes sit flat on `#15181e` framed by `1px` borders; elevation shadows enter only for the hero frame, hovered cards, toasts, and modal dialogs.",
+        "section": "elevation"
+      },
+      {
+        "name": "The 2px Chamfer Limit",
+        "body": "Interactive controls never exceed `2px` border radius (`--radius-chamfer`), keeping pills, buttons, inputs, and cards mechanically crisp and avoiding soft consumer rounding.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep every touch control at `48px` min-height in public forms/buttons (`52px` on coarse pointers) and `38px`–`44px` minimum in dense card/admin actions.",
+      "Do apply `.tabular` (`font-variant-numeric: tabular-nums`) to every year, mileage, price, rank, and inventory count.",
+      "Do pair `Saira Condensed` uppercase (`700`/`800`) headings and controls with `Saira` (`400`–`600`) body descriptions, keeping paragraphs within `68ch`.",
+      "Do use native `<dialog>` with `overscroll-behavior: contain` and `prefers-reduced-motion` guards for vehicle details and admin forms.",
+      "Do use real vehicle photography in `4:3` aspect containers (`object-fit: cover; object-position: center 65%`) with bottom dark gradient scrims behind overlaid specs."
+    ],
+    "donts": [
+      "Don't add eyebrow kickers above section headings or round buttons/cards beyond `2px` (`--radius-chamfer`).",
+      "Don't use `#eab308` (`amber`) outside `Reservado` vehicle status badges and counters, or use vermilion-orange as a full-page or full-card background.",
+      "Don't invent placeholder images, emoji/glyph icons, or unverified pricing—keep `\"Consultar\"` where price is omitted and inline stroke SVGs from `Icons.tsx`.",
+      "Don't break the `1px`–`2px` `#2b313c` / `#414a5b` structural borders with heavy drop shadows on resting catalog cards or admin list items."
+    ]
+  }
+}

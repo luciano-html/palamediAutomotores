@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local environment and editor files
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+
+# Impeccable runtime/transient artifacts (keep config.json, design.json, and surfaces/)
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
+.impeccable/admin/
+.impeccable/admin-full/
+.impeccable/first-viewport/
+.impeccable/public-full/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
