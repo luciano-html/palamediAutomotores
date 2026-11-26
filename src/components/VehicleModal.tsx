@@ -29,6 +29,8 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lightboxRef = useRef<HTMLDialogElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const programmaticTargetRef = useRef<number | null>(null);
+  const programmaticClearTimerRef = useRef<number | undefined>(undefined);
   const titleId = useId();
   const lightboxTitleId = useId();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -40,6 +42,7 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
     if (!dialog) return;
 
     if (vehicle) {
+      programmaticTargetRef.current = null;
       setActiveIndex(0);
       setSettledAnnouncement('');
       setLightboxOpen(false);
@@ -50,6 +53,7 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
         trackRef.current.scrollTo({ left: 0, behavior: 'instant' as ScrollBehavior });
       }
     } else {
+      programmaticTargetRef.current = null;
       setLightboxOpen(false);
       if (dialog.open) {
         dialog.close();
@@ -120,28 +124,44 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
     const supportsScrollEnd = 'onscrollend' in HTMLElement.prototype;
 
     const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        setActiveIndex(computeIndex());
-      });
+      if (programmaticTargetRef.current === null) {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(() => {
+            rafId = 0;
+            if (programmaticTargetRef.current === null) {
+              setActiveIndex(computeIndex());
+            }
+          });
+        }
+      }
 
       if (!supportsScrollEnd) {
         window.clearTimeout(settleTimer);
         settleTimer = window.setTimeout(() => {
-          const idx = computeIndex();
+          const idx = programmaticTargetRef.current ?? computeIndex();
+          programmaticTargetRef.current = null;
+          setActiveIndex(idx);
           setSettledAnnouncement(`Foto ${idx + 1} de ${vehicle.images.length}`);
-        }, 140);
+        }, 180);
       }
     };
 
     const onScrollEnd = () => {
-      const idx = computeIndex();
+      const idx = programmaticTargetRef.current ?? computeIndex();
+      programmaticTargetRef.current = null;
+      window.clearTimeout(programmaticClearTimerRef.current);
       setActiveIndex(idx);
       setSettledAnnouncement(`Foto ${idx + 1} de ${vehicle.images.length}`);
     };
 
+    const onManualInput = () => {
+      programmaticTargetRef.current = null;
+      window.clearTimeout(programmaticClearTimerRef.current);
+    };
+
     track.addEventListener('scroll', onScroll, { passive: true });
+    track.addEventListener('pointerdown', onManualInput, { passive: true });
+    track.addEventListener('wheel', onManualInput, { passive: true });
     if (supportsScrollEnd) {
       track.addEventListener('scrollend', onScrollEnd);
     }
@@ -149,7 +169,10 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.clearTimeout(settleTimer);
+      window.clearTimeout(programmaticClearTimerRef.current);
       track.removeEventListener('scroll', onScroll);
+      track.removeEventListener('pointerdown', onManualInput);
+      track.removeEventListener('wheel', onManualInput);
       track.removeEventListener('scrollend', onScrollEnd);
     };
   }, [vehicle]);
@@ -159,13 +182,24 @@ export const VehicleModal: React.FC<VehicleModalProps> = ({
     if (!vehicle) return;
     const count = vehicle.images.length;
     const wrapped = ((targetIdx % count) + count) % count;
+    programmaticTargetRef.current = wrapped;
+    window.clearTimeout(programmaticClearTimerRef.current);
     setActiveIndex(wrapped);
+    setSettledAnnouncement(`Foto ${wrapped + 1} de ${count}`);
+
     if (track) {
       const slide = track.children[wrapped] as HTMLElement | undefined;
       if (slide) {
-        track.scrollTo({ left: slide.offsetLeft });
+        track.scrollTo({
+          left: slide.offsetLeft,
+          behavior: lightboxOpen ? ('instant' as ScrollBehavior) : undefined,
+        });
       }
     }
+
+    programmaticClearTimerRef.current = window.setTimeout(() => {
+      programmaticTargetRef.current = null;
+    }, lightboxOpen ? 50 : 600);
   };
 
   // Keyboard arrows inside fullscreen lightbox
