@@ -43,6 +43,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({
           alt={`${vehicle.brand} ${vehicle.model} (${vehicle.year})`}
           width={720}
           height={540}
+          draggable={false}
           loading={prioritizeImage ? undefined : 'lazy'}
         />
         <div className="card-top-ribbon">
