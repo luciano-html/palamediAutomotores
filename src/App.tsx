@@ -69,6 +69,7 @@ export function App() {
   const [toastMessage, setToastMessage] = useState<string>('');
   const [heroIndex, setHeroIndex] = useState<number>(0);
   const [heroPaused, setHeroPaused] = useState<boolean>(false);
+  const [heroCycleKey, setHeroCycleKey] = useState<number>(0);
 
   useEffect(() => {
     saveVehicles(vehicles);
@@ -129,25 +130,25 @@ export function App() {
     heroSlides.length > 0 ? ((heroIndex % heroSlides.length) + heroSlides.length) % heroSlides.length : 0;
 
   const heroVehicle = heroSlides[safeHeroIndex];
+  const heroTimerPaused = isAdminView || Boolean(selectedVehicle) || heroPaused || heroSlides.length <= 1;
 
+  const goToHeroSlide = (nextIdx: number) => {
+    if (heroSlides.length === 0) return;
+    setHeroIndex(((nextIdx % heroSlides.length) + heroSlides.length) % heroSlides.length);
+    setHeroCycleKey((k) => k + 1);
+  };
+
+  // Fallback timer only for prefers-reduced-motion: reduce (otherwise driven by bar onAnimationEnd)
   useEffect(() => {
-    if (
-      isAdminView ||
-      selectedVehicle ||
-      heroPaused ||
-      heroSlides.length <= 1 ||
-      typeof window === 'undefined'
-    ) {
-      return;
-    }
+    if (heroTimerPaused || typeof window === 'undefined') return;
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+    if (!reduced) return;
 
     const timer = window.setInterval(() => {
       setHeroIndex((prev) => (prev + 1) % heroSlides.length);
-    }, 6500);
+    }, 6000);
     return () => window.clearInterval(timer);
-  }, [isAdminView, selectedVehicle, heroPaused, heroSlides.length]);
+  }, [heroTimerPaused, heroSlides.length]);
 
   const secondaryFeatured = useMemo(() => {
     const leadId = heroSlides[0]?.id;
@@ -344,107 +345,149 @@ export function App() {
                 data-thesis="vidriera"
                 aria-roledescription={heroSlides.length > 1 ? 'carousel' : undefined}
                 aria-label="Carrusel de unidades destacadas en salón"
-                onMouseEnter={() => setHeroPaused(true)}
-                onMouseLeave={() => setHeroPaused(false)}
-                onFocus={() => setHeroPaused(true)}
-                onBlur={() => setHeroPaused(false)}
               >
                 <div className="container">
                   <div className="vidriera-frame">
-                    <div className="vidriera-copy">
-                      <div>
-                        <h1 className="vidriera-title">
-                          {heroVehicle.brand} {heroVehicle.model}{' '}
-                          <span className="tabular">{heroVehicle.year}</span>
-                        </h1>
-                        <p className="vidriera-subtitle">
-                          {heroVehicle.version} · Tu próximo vehículo está en{' '}
-                          <strong>{config.address}</strong>, {config.city}.
-                        </p>
-                      </div>
-
-                      <div className="diagonal-plates">
-                        <span className="spec-plate">
-                          <CalendarIcon size={17} />
-                          AÑO: {heroVehicle.year}
-                        </span>
-                        <span className="spec-plate">
-                          <SpeedometerIcon size={18} />
-                          KM: {heroVehicle.km.toLocaleString('es-AR')}
-                        </span>
-                        <span className="spec-plate spec-plate-transfer">
-                          <CheckSealIcon size={17} />
-                          {getStatusLabel(heroVehicle.status)}
-                        </span>
-                      </div>
-
-                      <div className="vidriera-actions">
-                        <a
-                          href={buildWhatsAppVehicleUrl(heroVehicle, config)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary"
-                          data-action="primary-whatsapp"
-                        >
-                          <WhatsAppIcon size={19} />
-                          Consultar unidad por WhatsApp
-                        </a>
-                        <button
-                          type="button"
-                          className="btn-secondary"
-                          onClick={() => setSelectedVehicle(heroVehicle)}
-                        >
-                          Ver {heroVehicle.images.length} fotos y ficha
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="vidriera-media">
-                      <img
-                        src={heroVehicle.images[0] || './vehicles/corolla-cross-2025-1.jpg'}
-                        alt={`${heroVehicle.brand} ${heroVehicle.model} ${heroVehicle.year} en salón Palamedi Automotores`}
-                        width={960}
-                        height={640}
-                        draggable={false}
-                        {...({ fetchpriority: 'high' } as Record<string, string>)}
-                      />
-                      <a
-                        href={buildWhatsAppVehicleUrl(heroVehicle, config)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="vidriera-price-tag"
-                        aria-label={`Consultar valor de ${heroVehicle.brand} ${heroVehicle.model} por WhatsApp`}
+                    <div className="vidriera-viewport">
+                      <div
+                        className="vidriera-track"
+                        style={{ transform: `translate3d(-${safeHeroIndex * 100}%, 0, 0)` }}
                       >
-                        {formatVehiclePrice(heroVehicle)}
-                      </a>
+                        {heroSlides.map((slide, idx) => {
+                          const isActive = idx === safeHeroIndex;
+                          const TitleTag = idx === 0 ? 'h1' : 'h2';
+                          return (
+                            <div
+                              key={slide.id}
+                              className="vidriera-slide"
+                              aria-hidden={!isActive}
+                            >
+                              <div className="vidriera-copy">
+                                <div>
+                                  <TitleTag className="vidriera-title">
+                                    {slide.brand} {slide.model}{' '}
+                                    <span className="tabular">{slide.year}</span>
+                                  </TitleTag>
+                                  <p className="vidriera-subtitle">
+                                    {slide.version} · Tu próximo vehículo está en{' '}
+                                    <strong>{config.address}</strong>, {config.city}.
+                                  </p>
+                                </div>
+
+                                <div className="diagonal-plates">
+                                  <span className="spec-plate">
+                                    <CalendarIcon size={17} />
+                                    AÑO: {slide.year}
+                                  </span>
+                                  <span className="spec-plate">
+                                    <SpeedometerIcon size={18} />
+                                    KM: {slide.km.toLocaleString('es-AR')}
+                                  </span>
+                                  <span className="spec-plate spec-plate-transfer">
+                                    <CheckSealIcon size={17} />
+                                    {getStatusLabel(slide.status)}
+                                  </span>
+                                </div>
+
+                                <div
+                                  className="vidriera-actions"
+                                  onMouseEnter={() => setHeroPaused(true)}
+                                  onMouseLeave={() => setHeroPaused(false)}
+                                >
+                                  <a
+                                    href={buildWhatsAppVehicleUrl(slide, config)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn-primary"
+                                    data-action={isActive ? 'primary-whatsapp' : undefined}
+                                    tabIndex={isActive ? undefined : -1}
+                                  >
+                                    <WhatsAppIcon size={19} />
+                                    Consultar unidad por WhatsApp
+                                  </a>
+                                  <button
+                                    type="button"
+                                    className="btn-secondary"
+                                    tabIndex={isActive ? undefined : -1}
+                                    onClick={() => setSelectedVehicle(slide)}
+                                  >
+                                    Ver {slide.images.length} fotos y ficha
+                                  </button>
+                                </div>
+                              </div>
+
+                              <div className="vidriera-media">
+                                <img
+                                  src={slide.images[0] || './vehicles/corolla-cross-2025-1.jpg'}
+                                  alt={`${slide.brand} ${slide.model} ${slide.year} en salón Palamedi Automotores`}
+                                  width={960}
+                                  height={640}
+                                  draggable={false}
+                                  {...(idx === 0 ? ({ fetchpriority: 'high' } as Record<string, string>) : {})}
+                                />
+                                <a
+                                  href={buildWhatsAppVehicleUrl(slide, config)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="vidriera-price-tag"
+                                  tabIndex={isActive ? undefined : -1}
+                                  aria-label={`Consultar valor de ${slide.brand} ${slide.model} por WhatsApp`}
+                                >
+                                  {formatVehiclePrice(slide)}
+                                </a>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
 
                     {heroSlides.length > 1 && (
-                      <div className="vidriera-carousel-bar">
+                      <div
+                        className="vidriera-carousel-bar"
+                        onMouseEnter={() => setHeroPaused(true)}
+                        onMouseLeave={() => setHeroPaused(false)}
+                        onFocus={() => setHeroPaused(true)}
+                        onBlur={() => setHeroPaused(false)}
+                      >
                         <span className="vidriera-counter tabular">
                           Destacado {safeHeroIndex + 1} de {heroSlides.length}
                         </span>
 
-                        <nav className="carousel-markers" aria-label="Elegir unidad destacada">
-                          {heroSlides.map((slide, idx) => (
-                            <button
-                              key={slide.id}
-                              type="button"
-                              className="carousel-marker"
-                              aria-label={`Mostrar ${slide.brand} ${slide.model}`}
-                              aria-current={safeHeroIndex === idx ? 'true' : undefined}
-                              onClick={() => setHeroIndex(idx)}
-                            />
-                          ))}
+                        <nav className="hero-markers" aria-label="Elegir unidad destacada">
+                          {heroSlides.map((slide, idx) => {
+                            const isCurrent = safeHeroIndex === idx;
+                            return (
+                              <button
+                                key={slide.id}
+                                type="button"
+                                className="hero-marker"
+                                aria-label={`Mostrar ${slide.brand} ${slide.model}`}
+                                aria-current={isCurrent ? 'true' : undefined}
+                                onClick={() => goToHeroSlide(idx)}
+                              >
+                                <span className="hero-marker-track">
+                                  {isCurrent && (
+                                    <span
+                                      key={`fill-${safeHeroIndex}-${heroCycleKey}`}
+                                      className="hero-marker-fill"
+                                      style={{
+                                        animationPlayState: heroTimerPaused ? 'paused' : 'running',
+                                      }}
+                                      onAnimationEnd={() => goToHeroSlide(safeHeroIndex + 1)}
+                                    />
+                                  )}
+                                </span>
+                              </button>
+                            );
+                          })}
                         </nav>
 
                         <div className="vidriera-nav-group">
                           <button
                             type="button"
                             className="vidriera-nav-btn"
-                            onClick={() =>
-                              setHeroIndex((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
-                            }
+                            onClick={() => goToHeroSlide(safeHeroIndex - 1)}
                             aria-label="Destacado anterior"
                           >
                             <ChevronLeftIcon size={18} />
@@ -452,9 +495,7 @@ export function App() {
                           <button
                             type="button"
                             className="vidriera-nav-btn"
-                            onClick={() =>
-                              setHeroIndex((prev) => (prev + 1) % heroSlides.length)
-                            }
+                            onClick={() => goToHeroSlide(safeHeroIndex + 1)}
                             aria-label="Siguiente destacado"
                           >
                             <ChevronRightIcon size={18} />
