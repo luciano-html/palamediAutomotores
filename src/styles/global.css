@@ -950,24 +950,60 @@ dialog::backdrop {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44);
 }
 
-/* Search & Filter Bar — Compact Soft Deck below Catalog Title */
+/* Search & Filter Bar — Collapsed to Search Box until Clicked */
 .filter-deck {
   margin-block: 0 1.4rem;
   background-color: rgba(21, 24, 30, 0.58);
   border: 1px solid rgba(65, 74, 91, 0.52);
   border-radius: var(--radius-chamfer);
-  padding: 0.78rem 1rem;
+  padding: 0.72rem 0.95rem;
 }
 
 .filter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.filter-search-row {
+  width: 100%;
+}
+
+.filter-collapsible {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 260ms var(--ease-out-expo),
+    opacity 200ms var(--ease-out-expo),
+    margin-top 260ms var(--ease-out-expo);
+}
+
+.filter-collapsible[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0.75rem;
+}
+
+.filter-collapsible-inner {
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+}
+
+.filter-collapsible[data-open='true'] .filter-collapsible-inner {
+  visibility: visible;
+}
+
+.filter-advanced-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.7rem;
 }
 
 @media (min-width: 960px) {
-  .filter-form {
-    grid-template-columns: 1.5fr 1.6fr 1fr 0.9fr 1fr;
+  .filter-advanced-grid {
+    grid-template-columns: 1.55fr 1fr 0.9fr 1fr;
     align-items: end;
   }
 }
