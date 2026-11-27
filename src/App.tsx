@@ -3,6 +3,8 @@ import { AdminPanel } from './components/AdminPanel';
 import {
   CalendarIcon,
   CheckSealIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   InstagramIcon,
   MapPinIcon,
   PalamediEmblem,
@@ -65,6 +67,8 @@ export function App() {
   const [filters, setFilters] = useState<CatalogFilters>(INITIAL_FILTERS);
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
   const [toastMessage, setToastMessage] = useState<string>('');
+  const [heroIndex, setHeroIndex] = useState<number>(0);
+  const [heroPaused, setHeroPaused] = useState<boolean>(false);
 
   useEffect(() => {
     saveVehicles(vehicles);
@@ -114,17 +118,41 @@ export function App() {
       .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99));
   }, [vehicles]);
 
-  const heroVehicle = useMemo(() => {
-    return (
-      featuredVehicles[0] ??
-      vehicles.find((v) => v.status === 'disponible') ??
-      vehicles[0]
-    );
+  const heroSlides = useMemo(() => {
+    if (featuredVehicles.length > 0) return featuredVehicles;
+    const fallback =
+      vehicles.find((v) => v.status === 'disponible') ?? vehicles[0];
+    return fallback ? [fallback] : [];
   }, [featuredVehicles, vehicles]);
 
+  const safeHeroIndex =
+    heroSlides.length > 0 ? ((heroIndex % heroSlides.length) + heroSlides.length) % heroSlides.length : 0;
+
+  const heroVehicle = heroSlides[safeHeroIndex];
+
+  useEffect(() => {
+    if (
+      isAdminView ||
+      selectedVehicle ||
+      heroPaused ||
+      heroSlides.length <= 1 ||
+      typeof window === 'undefined'
+    ) {
+      return;
+    }
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const timer = window.setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % heroSlides.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [isAdminView, selectedVehicle, heroPaused, heroSlides.length]);
+
   const secondaryFeatured = useMemo(() => {
-    return featuredVehicles.filter((v) => v.id !== heroVehicle?.id);
-  }, [featuredVehicles, heroVehicle]);
+    const leadId = heroSlides[0]?.id;
+    return featuredVehicles.filter((v) => v.id !== leadId);
+  }, [featuredVehicles, heroSlides]);
 
   const filteredVehicles = useMemo(() => {
     const q = filters.query.trim().toLowerCase();
@@ -314,7 +342,12 @@ export function App() {
               <section
                 className="vidriera-section"
                 data-thesis="vidriera"
-                aria-label="Unidad protagonista en salón"
+                aria-roledescription={heroSlides.length > 1 ? 'carousel' : undefined}
+                aria-label="Carrusel de unidades destacadas en salón"
+                onMouseEnter={() => setHeroPaused(true)}
+                onMouseLeave={() => setHeroPaused(false)}
+                onFocus={() => setHeroPaused(true)}
+                onBlur={() => setHeroPaused(false)}
               >
                 <div className="container">
                   <div className="vidriera-frame">
@@ -372,6 +405,7 @@ export function App() {
                         alt={`${heroVehicle.brand} ${heroVehicle.model} ${heroVehicle.year} en salón Palamedi Automotores`}
                         width={960}
                         height={640}
+                        draggable={false}
                         {...({ fetchpriority: 'high' } as Record<string, string>)}
                       />
                       <a
@@ -384,173 +418,63 @@ export function App() {
                         {formatVehiclePrice(heroVehicle)}
                       </a>
                     </div>
+
+                    {heroSlides.length > 1 && (
+                      <div className="vidriera-carousel-bar">
+                        <span className="vidriera-counter tabular">
+                          Destacado {safeHeroIndex + 1} de {heroSlides.length}
+                        </span>
+
+                        <nav className="carousel-markers" aria-label="Elegir unidad destacada">
+                          {heroSlides.map((slide, idx) => (
+                            <button
+                              key={slide.id}
+                              type="button"
+                              className="carousel-marker"
+                              aria-label={`Mostrar ${slide.brand} ${slide.model}`}
+                              aria-current={safeHeroIndex === idx ? 'true' : undefined}
+                              onClick={() => setHeroIndex(idx)}
+                            />
+                          ))}
+                        </nav>
+
+                        <div className="vidriera-nav-group">
+                          <button
+                            type="button"
+                            className="vidriera-nav-btn"
+                            onClick={() =>
+                              setHeroIndex((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
+                            }
+                            aria-label="Destacado anterior"
+                          >
+                            <ChevronLeftIcon size={18} />
+                          </button>
+                          <button
+                            type="button"
+                            className="vidriera-nav-btn"
+                            onClick={() =>
+                              setHeroIndex((prev) => (prev + 1) % heroSlides.length)
+                            }
+                            aria-label="Siguiente destacado"
+                          >
+                            <ChevronRightIcon size={18} />
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </section>
             )}
 
-            <div className="container">
-              <search className="filter-deck" aria-label="Buscador y filtros de inventario">
-                <form
-                  className="filter-form"
-                  action="#catalogo"
-                  method="GET"
-                  onSubmit={(e) => e.preventDefault()}
-                >
-                  <div className="field-group">
-                    <label htmlFor="filter-query" className="field-label">
-                      Buscar modelo o versión
-                    </label>
-                    <div className="search-input-wrap">
-                      <SearchIcon size={18} />
-                      <input
-                        id="filter-query"
-                        name="q"
-                        type="search"
-                        value={filters.query}
-                        onChange={(e) =>
-                          setFilters((prev) => ({ ...prev, query: e.target.value }))
-                        }
-                        placeholder="Corolla Cross, S10, 208, Cronos..."
-                        autoCorrect="off"
-                        autoCapitalize="none"
-                        spellCheck={false}
-                        enterKeyHint="search"
-                      />
-                    </div>
-                  </div>
-
-                  <fieldset className="category-fieldset">
-                    <legend className="field-label">Categoría</legend>
-                    <div className="category-radios">
-                      {(['Todas', 'Auto', 'SUV', 'Pick-up'] as const).map((cat) => (
-                        <label key={cat} className="category-pill">
-                          <input
-                            type="radio"
-                            name="category"
-                            value={cat}
-                            className="visually-hidden"
-                            checked={filters.category === cat}
-                            onChange={() =>
-                              setFilters((prev) => ({
-                                ...prev,
-                                category: cat as 'Todas' | VehicleCategory,
-                              }))
-                            }
-                          />
-                          <span>{cat === 'Todas' ? 'Todas' : cat}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-
-                  <div className="field-group">
-                    <label htmlFor="filter-brand" className="field-label">
-                      Marca
-                    </label>
-                    <select
-                      id="filter-brand"
-                      name="brand"
-                      value={filters.brand}
-                      onChange={(e) =>
-                        setFilters((prev) => ({ ...prev, brand: e.target.value }))
-                      }
-                    >
-                      <option value="Todas">Todas las marcas</option>
-                      {availableBrands.map((brand) => (
-                        <option key={brand} value={brand}>
-                          {brand}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="field-group">
-                    <label htmlFor="filter-year" className="field-label">
-                      Año desde
-                    </label>
-                    <select
-                      id="filter-year"
-                      name="minYear"
-                      value={filters.minYear}
-                      onChange={(e) =>
-                        setFilters((prev) => ({
-                          ...prev,
-                          minYear: Number(e.target.value),
-                        }))
-                      }
-                    >
-                      <option value={0}>Todos los años</option>
-                      <option value={2022}>2022 o más nuevo</option>
-                      <option value={2019}>2019 o más nuevo</option>
-                      <option value={2015}>2015 o más nuevo</option>
-                      <option value={2012}>2012 o más nuevo</option>
-                    </select>
-                  </div>
-
-                  <div className="field-group">
-                    <label htmlFor="filter-km" className="field-label">
-                      Kilometraje máx.
-                    </label>
-                    <select
-                      id="filter-km"
-                      name="maxKm"
-                      value={filters.maxKm}
-                      onChange={(e) =>
-                        setFilters((prev) => ({
-                          ...prev,
-                          maxKm: Number(e.target.value),
-                        }))
-                      }
-                    >
-                      <option value={250000}>Sin tope de KM</option>
-                      <option value={60000}>Hasta 60.000 km</option>
-                      <option value={100000}>Hasta 100.000 km</option>
-                      <option value={150000}>Hasta 150.000 km</option>
-                      <option value={200000}>Hasta 200.000 km</option>
-                    </select>
-                  </div>
-                </form>
-
-                <div className="filter-footer">
-                  <div role="status" aria-live="polite" className="tabular">
-                    Mostrando <strong>{filteredVehicles.length}</strong> de{' '}
-                    {vehicles.length} unidades ({activeAvailableCount} listas para transferir)
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-                    <label className="toggle-check" htmlFor="filter-hide-sold">
-                      <input
-                        id="filter-hide-sold"
-                        type="checkbox"
-                        className="fallback-check"
-                        checked={filters.hideSold}
-                        onChange={(e) =>
-                          setFilters((prev) => ({ ...prev, hideSold: e.target.checked }))
-                        }
-                      />
-                      <span>Ocultar vendidos</span>
-                    </label>
-
-                    {hasActiveFilters && (
-                      <button
-                        type="button"
-                        className="btn-text-reset"
-                        onClick={() => setFilters(INITIAL_FILTERS)}
-                      >
-                        Limpiar filtros
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </search>
-            </div>
-
-            {!hasActiveFilters && secondaryFeatured.length > 0 && (
-              <section id="destacados" className="catalog-section" style={{ paddingTop: '0.5rem' }}>
+            {secondaryFeatured.length > 0 && (
+              <section id="destacados" className="destacados-section">
                 <div className="container">
                   <div className="section-head">
-                    <h2 className="section-title">Destacados de Salón</h2>
+                    <h2 className="section-title destacados-title">
+                      <span className="brand-slash" aria-hidden="true" />
+                      Destacados de Salón
+                    </h2>
                     <p className="section-meta">
                       Selección principal ordenada desde el Panel de Gestión
                     </p>
@@ -582,6 +506,161 @@ export function App() {
                     {filteredVehicles.length === 1 ? 'vehículo encontrado' : 'vehículos encontrados'}
                   </p>
                 </div>
+
+                <search className="filter-deck" aria-label="Buscador y filtros de inventario">
+                  <form
+                    className="filter-form"
+                    action="#catalogo"
+                    method="GET"
+                    onSubmit={(e) => e.preventDefault()}
+                  >
+                    <div className="field-group">
+                      <label htmlFor="filter-query" className="field-label">
+                        Buscar modelo o versión
+                      </label>
+                      <div className="search-input-wrap">
+                        <SearchIcon size={16} />
+                        <input
+                          id="filter-query"
+                          name="q"
+                          type="search"
+                          value={filters.query}
+                          onChange={(e) =>
+                            setFilters((prev) => ({ ...prev, query: e.target.value }))
+                          }
+                          placeholder="Corolla Cross, S10, 208, Cronos..."
+                          autoCorrect="off"
+                          autoCapitalize="none"
+                          spellCheck={false}
+                          enterKeyHint="search"
+                        />
+                      </div>
+                    </div>
+
+                    <fieldset className="category-fieldset">
+                      <legend className="field-label">Categoría</legend>
+                      <div className="category-radios">
+                        {(['Todas', 'Auto', 'SUV', 'Pick-up'] as const).map((cat) => (
+                          <label key={cat} className="category-pill">
+                            <input
+                              type="radio"
+                              name="category"
+                              value={cat}
+                              className="visually-hidden"
+                              checked={filters.category === cat}
+                              onChange={() =>
+                                setFilters((prev) => ({
+                                  ...prev,
+                                  category: cat as 'Todas' | VehicleCategory,
+                                }))
+                              }
+                            />
+                            <span>{cat === 'Todas' ? 'Todas' : cat}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+
+                    <div className="field-group">
+                      <label htmlFor="filter-brand" className="field-label">
+                        Marca
+                      </label>
+                      <select
+                        id="filter-brand"
+                        name="brand"
+                        value={filters.brand}
+                        onChange={(e) =>
+                          setFilters((prev) => ({ ...prev, brand: e.target.value }))
+                        }
+                      >
+                        <option value="Todas">Todas las marcas</option>
+                        {availableBrands.map((brand) => (
+                          <option key={brand} value={brand}>
+                            {brand}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="field-group">
+                      <label htmlFor="filter-year" className="field-label">
+                        Año desde
+                      </label>
+                      <select
+                        id="filter-year"
+                        name="minYear"
+                        value={filters.minYear}
+                        onChange={(e) =>
+                          setFilters((prev) => ({
+                            ...prev,
+                            minYear: Number(e.target.value),
+                          }))
+                        }
+                      >
+                        <option value={0}>Todos los años</option>
+                        <option value={2022}>2022 o más nuevo</option>
+                        <option value={2019}>2019 o más nuevo</option>
+                        <option value={2015}>2015 o más nuevo</option>
+                        <option value={2012}>2012 o más nuevo</option>
+                      </select>
+                    </div>
+
+                    <div className="field-group">
+                      <label htmlFor="filter-km" className="field-label">
+                        Kilometraje máx.
+                      </label>
+                      <select
+                        id="filter-km"
+                        name="maxKm"
+                        value={filters.maxKm}
+                        onChange={(e) =>
+                          setFilters((prev) => ({
+                            ...prev,
+                            maxKm: Number(e.target.value),
+                          }))
+                        }
+                      >
+                        <option value={250000}>Sin tope de KM</option>
+                        <option value={60000}>Hasta 60.000 km</option>
+                        <option value={100000}>Hasta 100.000 km</option>
+                        <option value={150000}>Hasta 150.000 km</option>
+                        <option value={200000}>Hasta 200.000 km</option>
+                      </select>
+                    </div>
+                  </form>
+
+                  <div className="filter-footer">
+                    <div role="status" aria-live="polite" className="tabular">
+                      Mostrando <strong>{filteredVehicles.length}</strong> de{' '}
+                      {vehicles.length} unidades ({activeAvailableCount} listas para transferir)
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                      <label className="toggle-check" htmlFor="filter-hide-sold">
+                        <input
+                          id="filter-hide-sold"
+                          type="checkbox"
+                          className="fallback-check"
+                          checked={filters.hideSold}
+                          onChange={(e) =>
+                            setFilters((prev) => ({ ...prev, hideSold: e.target.checked }))
+                          }
+                        />
+                        <span>Ocultar vendidos</span>
+                      </label>
+
+                      {hasActiveFilters && (
+                        <button
+                          type="button"
+                          className="btn-text-reset"
+                          onClick={() => setFilters(INITIAL_FILTERS)}
+                        >
+                          Limpiar filtros
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </search>
 
                 {filteredVehicles.length === 0 ? (
                   <div className="empty-state">
